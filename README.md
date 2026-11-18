@@ -9,11 +9,10 @@
 - [ ] Review and update the suggested Issue and PR templates as needed in `.github/ISSUE_TEMPLATE` and `.github/PULL_REQUEST_TEMPLATE`
 - [ ] Remove this checklist
 
-# Project Name
-
-*\<update with your project name and a short description\>*
-
-Project that does ... implemented in ... runs on Qualcomm® *\<processor\>*
+# Pin Configuration Tool
+A tool that provides mechanisms for the users to configure the functionalities of the pins. The tool can run in two modes of operation : 
+1. On-Device Mode: In this mode, the tool fetches the pin control information from the device and works with the device tree.
+2. Off-Device Mode: In this mode, the tool works with DTB files and an in-built database of pin controls.
 
 ## Branches
 
@@ -21,15 +20,15 @@ Project that does ... implemented in ... runs on Qualcomm® *\<processor\>*
 
 ## Requirements
 
-List requirements to run the project, how to install them, instructions to use docker container, etc...
+python 3.0
 
 ## Installation Instructions
+Tool is a python script. It can be installed in a local directory and run.
 
-How to install the software itself.
 
 ## Usage
+On device impact will likely require sudo privileges.
 
-Describe how to use the project.
 
 ## Development
 
@@ -41,10 +40,8 @@ How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indi
 
 * [Report an Issue on GitHub](../../issues)
 * [Open a Discussion on GitHub](../../discussions)
-* [E-mail us](mailto:REPLACE-ME@qti.qualcomm.com) for general questions
+
 
 ## License
 
-*\<update with your project name and license\>*
-
-*\<REPLACE-ME\>* is licensed under the [REPLACE-ME with license name](https://spdx.org/licenses/REPLACE-ME-with-correct-URL-to-SPDX-license). See [LICENSE.txt](LICENSE.txt) for the full license text.
+qcom-pin-config is licensed under the [BSD-3-Clause-Clear License](https://spdx.org/licenses/BSD-3-Clause-Clear.html). See [LICENSE.txt](LICENSE.txt) for the full license text.
