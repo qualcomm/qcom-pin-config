@@ -1,0 +1,850 @@
+{
+  "compatible": "qcom,sa8255p-tlmm",
+  "source_file": "pinctrl-sa8775p.c",
+  "ngpios": 149,
+  "functions": {
+    "0": [
+      "gpio"
+    ],
+    "1": [
+      "gpio",
+      "pcie0_clkreq"
+    ],
+    "2": [
+      "gpio"
+    ],
+    "3": [
+      "gpio",
+      "pcie1_clkreq"
+    ],
+    "4": [
+      "gpio"
+    ],
+    "5": [
+      "gpio"
+    ],
+    "6": [
+      "gpio",
+      "emac0_ptp_aux",
+      "emac0_ptp_pps",
+      "emac1_ptp_aux",
+      "emac1_ptp_pps"
+    ],
+    "7": [
+      "gpio",
+      "sgmii_phy"
+    ],
+    "8": [
+      "gpio",
+      "emac0_mdc"
+    ],
+    "9": [
+      "gpio",
+      "emac0_mdio"
+    ],
+    "10": [
+      "gpio",
+      "usb2phy_ac",
+      "emac0_ptp_aux",
+      "emac0_ptp_pps",
+      "emac1_ptp_aux",
+      "emac1_ptp_pps"
+    ],
+    "11": [
+      "gpio",
+      "usb2phy_ac",
+      "emac0_ptp_aux",
+      "emac0_ptp_pps",
+      "emac1_ptp_aux",
+      "emac1_ptp_pps"
+    ],
+    "12": [
+      "gpio",
+      "usb2phy_ac",
+      "emac0_ptp_aux",
+      "emac0_ptp_pps",
+      "emac1_ptp_aux",
+      "emac1_ptp_pps",
+      "emac0_mcg0"
+    ],
+    "13": [
+      "gpio",
+      "qup3_se0",
+      "emac0_mcg1",
+      "sail_top"
+    ],
+    "14": [
+      "gpio",
+      "qup3_se0",
+      "emac0_mcg2",
+      "sail_top"
+    ],
+    "15": [
+      "gpio",
+      "qup3_se0",
+      "emac0_mcg3",
+      "sail_top"
+    ],
+    "16": [
+      "gpio",
+      "qup3_se0",
+      "emac1_mcg0",
+      "sail_top"
+    ],
+    "17": [
+      "gpio",
+      "qup3_se0",
+      "tb_trig",
+      "tb_trig",
+      "emac1_mcg1"
+    ],
+    "18": [
+      "gpio",
+      "qup3_se0",
+      "emac1_mcg2",
+      "sailss_ospi",
+      "sailss_emac0"
+    ],
+    "19": [
+      "gpio",
+      "qup3_se0",
+      "emac1_mcg3",
+      "sailss_ospi",
+      "sailss_emac0"
+    ],
+    "20": [
+      "gpio",
+      "qup0_se0",
+      "emac1_mdc",
+      "qdss_gpio"
+    ],
+    "21": [
+      "gpio",
+      "qup0_se0",
+      "emac1_mdio",
+      "qdss_gpio"
+    ],
+    "22": [
+      "gpio",
+      "qup0_se0",
+      "qdss_gpio"
+    ],
+    "23": [
+      "gpio",
+      "qup0_se0",
+      "qdss_gpio"
+    ],
+    "24": [
+      "gpio",
+      "qup0_se1",
+      "qdss_gpio"
+    ],
+    "25": [
+      "gpio",
+      "qup0_se1",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "26": [
+      "gpio",
+      "sgmii_phy",
+      "qup0_se1",
+      "qdss_cti",
+      "phase_flag"
+    ],
+    "27": [
+      "gpio",
+      "qup0_se1",
+      "qdss_cti",
+      "phase_flag",
+      "atest_char"
+    ],
+    "28": [
+      "gpio",
+      "qup0_se3",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "29": [
+      "gpio",
+      "qup0_se3",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "30": [
+      "gpio",
+      "qup0_se3",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "31": [
+      "gpio",
+      "qup0_se3",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "32": [
+      "gpio",
+      "qup0_se4",
+      "phase_flag"
+    ],
+    "33": [
+      "gpio",
+      "qup0_se4",
+      "gcc_gp4",
+      "ddr_pxi0"
+    ],
+    "34": [
+      "gpio",
+      "qup0_se4",
+      "gcc_gp5",
+      "ddr_pxi0"
+    ],
+    "35": [
+      "gpio",
+      "qup0_se4",
+      "phase_flag"
+    ],
+    "36": [
+      "gpio",
+      "qup0_se2",
+      "qup0_se5",
+      "phase_flag",
+      "tgu_ch2"
+    ],
+    "37": [
+      "gpio",
+      "qup0_se2",
+      "qup0_se5",
+      "phase_flag",
+      "tgu_ch3"
+    ],
+    "38": [
+      "gpio",
+      "qup0_se5",
+      "qup0_se2",
+      "qdss_cti",
+      "phase_flag",
+      "tgu_ch4"
+    ],
+    "39": [
+      "gpio",
+      "qup0_se5",
+      "qup0_se2",
+      "qdss_cti",
+      "phase_flag",
+      "tgu_ch5"
+    ],
+    "40": [
+      "gpio",
+      "qup1_se0",
+      "qup1_se1",
+      "ibi_i3c",
+      "mdp1_vsync0"
+    ],
+    "41": [
+      "gpio",
+      "qup1_se0",
+      "qup1_se1",
+      "ibi_i3c",
+      "mdp1_vsync1"
+    ],
+    "42": [
+      "gpio",
+      "qup1_se1",
+      "qup1_se0",
+      "ibi_i3c",
+      "mdp1_vsync2",
+      "gcc_gp5"
+    ],
+    "43": [
+      "gpio",
+      "qup1_se1",
+      "qup1_se0",
+      "ibi_i3c",
+      "mdp1_vsync3"
+    ],
+    "44": [
+      "gpio",
+      "qup1_se2",
+      "qup1_se3",
+      "edp0_lcd"
+    ],
+    "45": [
+      "gpio",
+      "qup1_se2",
+      "qup1_se3",
+      "edp1_lcd"
+    ],
+    "46": [
+      "gpio",
+      "qup1_se3",
+      "qup1_se2",
+      "mdp1_vsync4",
+      "tgu_ch0"
+    ],
+    "47": [
+      "gpio",
+      "qup1_se3",
+      "qup1_se2",
+      "mdp1_vsync5",
+      "tgu_ch1"
+    ],
+    "48": [
+      "gpio",
+      "qup1_se4",
+      "qdss_cti",
+      "edp2_lcd"
+    ],
+    "49": [
+      "gpio",
+      "qup1_se4",
+      "qdss_cti",
+      "edp3_lcd"
+    ],
+    "50": [
+      "gpio",
+      "qup1_se4",
+      "cci_async",
+      "qdss_cti",
+      "mdp1_vsync8"
+    ],
+    "51": [
+      "gpio",
+      "qup1_se4",
+      "qdss_cti",
+      "mdp1_vsync6",
+      "gcc_gp1"
+    ],
+    "52": [
+      "gpio",
+      "qup1_se5",
+      "cci_timer4",
+      "cci_i2c_sda1",
+      "mdp1_vsync7",
+      "gcc_gp2",
+      "ddr_pxi1"
+    ],
+    "53": [
+      "gpio",
+      "qup1_se5",
+      "cci_timer5",
+      "cci_i2c_scl1",
+      "gcc_gp3",
+      "ddr_pxi1"
+    ],
+    "54": [
+      "gpio",
+      "qup1_se5",
+      "cci_timer6",
+      "cci_i2c_sda3"
+    ],
+    "55": [
+      "gpio",
+      "qup1_se5",
+      "cci_timer7",
+      "cci_i2c_scl3",
+      "gcc_gp4",
+      "ddr_pxi2"
+    ],
+    "56": [
+      "gpio",
+      "qup1_se6",
+      "qup1_se6",
+      "cci_timer8",
+      "cci_i2c_sda5",
+      "phase_flag",
+      "ddr_bist"
+    ],
+    "57": [
+      "gpio",
+      "qup1_se6",
+      "qup1_se6",
+      "cci_timer9",
+      "cci_i2c_scl5",
+      "mdp0_vsync0",
+      "phase_flag",
+      "ddr_bist"
+    ],
+    "58": [
+      "gpio",
+      "cci_i2c_sda7",
+      "mdp0_vsync1",
+      "ddr_bist",
+      "atest_usb2",
+      "atest_char"
+    ],
+    "59": [
+      "gpio",
+      "cci_i2c_scl7",
+      "mdp0_vsync2",
+      "ddr_bist",
+      "atest_usb2",
+      "atest_char"
+    ],
+    "60": [
+      "gpio",
+      "cci_i2c_sda0",
+      "qdss_gpio"
+    ],
+    "61": [
+      "gpio",
+      "cci_i2c_scl0",
+      "qdss_gpio"
+    ],
+    "62": [
+      "gpio",
+      "cci_i2c_sda2",
+      "qdss_gpio"
+    ],
+    "63": [
+      "gpio",
+      "cci_i2c_scl2",
+      "qdss_gpio"
+    ],
+    "64": [
+      "gpio",
+      "cci_i2c_sda4",
+      "qdss_gpio"
+    ],
+    "65": [
+      "gpio",
+      "cci_i2c_scl4",
+      "qdss_gpio"
+    ],
+    "66": [
+      "gpio",
+      "cci_i2c_sda6",
+      "cci_async",
+      "qdss_gpio"
+    ],
+    "67": [
+      "gpio",
+      "cci_i2c_scl6",
+      "qdss_gpio"
+    ],
+    "68": [
+      "gpio",
+      "cci_timer0",
+      "cci_async"
+    ],
+    "69": [
+      "gpio",
+      "cci_timer1",
+      "cci_async"
+    ],
+    "70": [
+      "gpio",
+      "cci_timer2",
+      "cci_async"
+    ],
+    "71": [
+      "gpio",
+      "cci_timer3",
+      "cci_async"
+    ],
+    "72": [
+      "gpio",
+      "cam_mclk"
+    ],
+    "73": [
+      "gpio",
+      "cam_mclk"
+    ],
+    "74": [
+      "gpio",
+      "cam_mclk"
+    ],
+    "75": [
+      "gpio",
+      "cam_mclk"
+    ],
+    "76": [
+      "gpio"
+    ],
+    "77": [
+      "gpio"
+    ],
+    "78": [
+      "gpio"
+    ],
+    "79": [
+      "gpio"
+    ],
+    "80": [
+      "gpio",
+      "qup2_se0",
+      "ibi_i3c",
+      "mdp0_vsync3"
+    ],
+    "81": [
+      "gpio",
+      "qup2_se0",
+      "ibi_i3c",
+      "mdp0_vsync4"
+    ],
+    "82": [
+      "gpio",
+      "qup2_se0",
+      "mdp_vsync",
+      "gcc_gp1"
+    ],
+    "83": [
+      "gpio",
+      "qup2_se0",
+      "mdp_vsync",
+      "gcc_gp2"
+    ],
+    "84": [
+      "gpio",
+      "qup2_se1",
+      "qup2_se5",
+      "ibi_i3c",
+      "mdp_vsync",
+      "gcc_gp3"
+    ],
+    "85": [
+      "gpio",
+      "qup2_se1",
+      "qup2_se5",
+      "ibi_i3c"
+    ],
+    "86": [
+      "gpio",
+      "qup2_se2",
+      "jitter_bist",
+      "atest_usb2",
+      "ddr_pxi2"
+    ],
+    "87": [
+      "gpio",
+      "qup2_se2",
+      "pll_clk",
+      "atest_usb2",
+      "ddr_pxi3"
+    ],
+    "88": [
+      "gpio",
+      "qup2_se2",
+      "atest_usb2",
+      "ddr_pxi3"
+    ],
+    "89": [
+      "gpio",
+      "qup2_se2",
+      "atest_usb2",
+      "ddr_pxi4",
+      "atest_char"
+    ],
+    "90": [
+      "gpio",
+      "qup2_se2",
+      "atest_usb2",
+      "ddr_pxi4",
+      "atest_char"
+    ],
+    "91": [
+      "gpio",
+      "qup2_se3",
+      "mdp0_vsync5",
+      "atest_usb2"
+    ],
+    "92": [
+      "gpio",
+      "qup2_se3",
+      "mdp0_vsync6",
+      "atest_usb2"
+    ],
+    "93": [
+      "gpio",
+      "qup2_se3",
+      "mdp0_vsync7",
+      "atest_usb2"
+    ],
+    "94": [
+      "gpio",
+      "qup2_se3",
+      "mdp0_vsync8",
+      "atest_usb2"
+    ],
+    "95": [
+      "gpio",
+      "qup2_se4",
+      "qup2_se6",
+      "atest_usb2"
+    ],
+    "96": [
+      "gpio",
+      "qup2_se4",
+      "qup2_se6",
+      "atest_usb2"
+    ],
+    "97": [
+      "gpio",
+      "qup2_se6",
+      "qup2_se4",
+      "cri_trng0",
+      "atest_usb2"
+    ],
+    "98": [
+      "gpio",
+      "qup2_se6",
+      "qup2_se4",
+      "phase_flag",
+      "cri_trng1"
+    ],
+    "99": [
+      "gpio",
+      "qup2_se5",
+      "qup2_se1",
+      "phase_flag",
+      "cri_trng"
+    ],
+    "100": [
+      "gpio",
+      "qup2_se5",
+      "qup2_se1"
+    ],
+    "101": [
+      "gpio",
+      "edp0_hot",
+      "prng_rosc0",
+      "tsense_pwm4"
+    ],
+    "102": [
+      "gpio",
+      "edp1_hot",
+      "prng_rosc1",
+      "tsense_pwm3"
+    ],
+    "103": [
+      "gpio",
+      "edp3_hot",
+      "prng_rosc2",
+      "tsense_pwm2"
+    ],
+    "104": [
+      "gpio",
+      "edp2_hot",
+      "prng_rosc3",
+      "tsense_pwm1"
+    ],
+    "105": [
+      "gpio",
+      "mi2s_mclk0",
+      "qdss_gpio",
+      "atest_usb2"
+    ],
+    "106": [
+      "gpio",
+      "mi2s1_sck",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "107": [
+      "gpio",
+      "mi2s1_ws",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "108": [
+      "gpio",
+      "mi2s1_data0",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "109": [
+      "gpio",
+      "mi2s1_data1",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "110": [
+      "gpio",
+      "mi2s2_sck",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "111": [
+      "gpio",
+      "mi2s2_ws",
+      "phase_flag",
+      "qdss_gpio",
+      "vsense_trigger"
+    ],
+    "112": [
+      "gpio",
+      "mi2s2_data0",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "113": [
+      "gpio",
+      "mi2s2_data1",
+      "audio_ref",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "114": [
+      "gpio",
+      "hs0_mi2s",
+      "pll_bist",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "115": [
+      "gpio",
+      "hs0_mi2s",
+      "qdss_gpio"
+    ],
+    "116": [
+      "gpio",
+      "hs0_mi2s",
+      "qdss_gpio"
+    ],
+    "117": [
+      "gpio",
+      "hs0_mi2s",
+      "mi2s_mclk1",
+      "qdss_gpio"
+    ],
+    "118": [
+      "gpio",
+      "hs1_mi2s",
+      "qdss_gpio",
+      "ddr_pxi5"
+    ],
+    "119": [
+      "gpio",
+      "hs1_mi2s",
+      "qdss_gpio",
+      "ddr_pxi5"
+    ],
+    "120": [
+      "gpio",
+      "hs1_mi2s",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "121": [
+      "gpio",
+      "hs1_mi2s",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "122": [
+      "gpio",
+      "hs2_mi2s",
+      "phase_flag",
+      "qdss_gpio"
+    ],
+    "123": [
+      "gpio",
+      "hs2_mi2s",
+      "phase_flag"
+    ],
+    "124": [
+      "gpio",
+      "hs2_mi2s",
+      "phase_flag"
+    ],
+    "125": [
+      "gpio",
+      "hs2_mi2s",
+      "phase_flag"
+    ],
+    "126": [
+      "gpio",
+      "egpio"
+    ],
+    "127": [
+      "gpio",
+      "egpio"
+    ],
+    "128": [
+      "gpio",
+      "egpio"
+    ],
+    "129": [
+      "gpio",
+      "egpio"
+    ],
+    "130": [
+      "gpio",
+      "egpio"
+    ],
+    "131": [
+      "gpio",
+      "egpio"
+    ],
+    "132": [
+      "gpio",
+      "egpio"
+    ],
+    "133": [
+      "gpio",
+      "egpio"
+    ],
+    "134": [
+      "gpio",
+      "egpio"
+    ],
+    "135": [
+      "gpio",
+      "egpio"
+    ],
+    "136": [
+      "gpio",
+      "egpio"
+    ],
+    "137": [
+      "gpio",
+      "egpio"
+    ],
+    "138": [
+      "gpio",
+      "egpio"
+    ],
+    "139": [
+      "gpio",
+      "egpio"
+    ],
+    "140": [
+      "gpio",
+      "egpio"
+    ],
+    "141": [
+      "gpio",
+      "egpio"
+    ],
+    "142": [
+      "gpio",
+      "egpio"
+    ],
+    "143": [
+      "gpio",
+      "egpio"
+    ],
+    "144": [
+      "gpio",
+      "dbg_out",
+      "egpio"
+    ],
+    "145": [
+      "gpio",
+      "egpio"
+    ],
+    "146": [
+      "gpio",
+      "egpio"
+    ],
+    "147": [
+      "gpio",
+      "egpio"
+    ],
+    "148": [
+      "gpio",
+      "egpio"
+    ]
+  }
+}
