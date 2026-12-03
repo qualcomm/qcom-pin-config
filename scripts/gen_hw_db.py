@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 """gen_hw_db.py — Generate pintool hw_db JSON files from Qualcomm pinctrl C drivers.
 
 Usage:
