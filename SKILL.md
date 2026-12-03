@@ -1,3 +1,8 @@
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+
 ---
 name: pintool-gpio
 description: >-
@@ -36,15 +41,15 @@ required_inputs:
 document_references:
   - id: gpio-pinctrl-query-guide
     title: GPIO / Pinctrl Query Guide
-    path: ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/gpio-pinctrl-query-guide.md
+    path: gpio-pinctrl-query-guide.md
     relationship: companion
   - id: pintool-offline-mode-design
     title: Pintool Offline Mode Design
-    path: ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool-offline-mode-design.md
+    path: pintool-offline-mode-design.md
     relationship: design
   - id: pintool-test-plan
     title: Pintool Regression Test Plan
-    path: ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool-test-plan.md
+    path: pintool-test-plan.md
     relationship: test-plan
 
 known_gaps:
@@ -88,12 +93,25 @@ No hardcoded SoC names, chip addresses, GPIO counts, or board-specific paths.
 
 ## Pintool Location
 
-| Context | Path |
+Pintool can be installed at any path. Set `PINTOOL_DIR` to your installation
+directory once and use it throughout all commands in this skill.
+
+```bash
+# Set to wherever you cloned or downloaded pintool
+PINTOOL_DIR="$HOME/qcom-pin-config"        # adjust to your actual install path
+PT_LOCAL="python3 $PINTOOL_DIR/pintool.py"
+
+# Set to your device's SSH address and pintool path on the device
+DEVICE_HOST="ubuntu@<device-ip>"
+DEVICE_PINTOOL_PATH="/home/ubuntu/pintool.py"   # adjust if deployed elsewhere
+```
+
+| File | Location |
 |---|---|
-| On device | `/home/ubuntu/pintool.py` |
-| Local repo | `~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool.py` |
-| hw_db JSONs | `~/rebase/qualcomm-ide/packages/shared-tools/pinctl/hw_db/` |
-| JSON generator | `~/rebase/qualcomm-ide/packages/shared-tools/pinctl/scripts/gen_hw_db.py` |
+| `pintool.py` | `$PINTOOL_DIR/pintool.py` |
+| `hw_db/` JSONs | `$PINTOOL_DIR/hw_db/` |
+| `gen_hw_db.py` | `$PINTOOL_DIR/scripts/gen_hw_db.py` |
+| On device | `$DEVICE_PINTOOL_PATH` (default: `/home/ubuntu/pintool.py`) |
 
 
 ## Modes of Operation
@@ -104,7 +122,7 @@ All pintool commands run over SSH. Use `sudo` for any command that reads
 debugfs or modifies the DTB.
 
 ```bash
-ssh ubuntu@<device-host> "sudo python3 /home/ubuntu/pintool.py <args>"
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH <args>"
 ```
 
 ### Offline mode (no device required)
@@ -113,7 +131,6 @@ Pass `--dtb <path>` to operate on a DTB file on the local machine. No SSH,
 no root, and no physical device are needed.
 
 ```bash
-PT_LOCAL="python3 ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool.py"
 $PT_LOCAL --dtb /path/to/board.dtb view [pin]
 $PT_LOCAL --dtb /path/to/board.dtb configure <pin> [opts] --save
 $PT_LOCAL --dtb /path/to/board.dtb rollback
@@ -146,15 +163,15 @@ offline mode.
 To use a chip not in the bundled database, pass `--chip-db`:
 ```bash
 # From a pre-generated JSON:
-pintool.py --dtb board.dtb --chip-db path/to/pinctrl-chip.json view 52
+$PT_LOCAL --dtb board.dtb --chip-db path/to/pinctrl-chip.json view 52
 
 # From a kernel C source directly (parsed on-the-fly):
-pintool.py --dtb board.dtb --chip-db drivers/pinctrl/qcom/pinctrl-chip.c view 52
+$PT_LOCAL --dtb board.dtb --chip-db drivers/pinctrl/qcom/pinctrl-chip.c view 52
 ```
 
 To generate a new JSON from a kernel pinctrl C source (Tier 2 / maintainer use):
 ```bash
-python3 scripts/gen_hw_db.py pinctrl-sa8775p.c
+python3 $PINTOOL_DIR/scripts/gen_hw_db.py pinctrl-sa8775p.c
 # Output: hw_db/qcom,sa8775p-tlmm.json  (149 GPIOs, 23 egpio-capable)
 ```
 
@@ -189,7 +206,7 @@ python3 scripts/gen_hw_db.py pinctrl-sa8775p.c
 ### View a single GPIO
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py view <gpio>
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH view <gpio>"
 ```
 
 Output has five sections:
@@ -205,7 +222,7 @@ Output has five sections:
 ### View all noteworthy GPIOs
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py view
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH view"
 ```
 
 Prints a compact table of all named, in-use, or reserved GPIOs with their
@@ -214,21 +231,21 @@ function and MUX owner.
 ### Rename a GPIO label
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py configure <gpio> --name 'NewLabel' --save
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH configure <gpio> --name 'NewLabel' --save"
 ```
 
 To clear a label:
 ```bash
-sudo python3 /home/ubuntu/pintool.py configure <gpio> --name '' --save
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH configure <gpio> --name '' --save"
 ```
 
 ### Set pull resistor and/or drive-strength
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py configure <gpio> \
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH configure <gpio> \
     --pull up|down|none \
     --drive-strength <mA> \
-    --save
+    --save"
 ```
 
 Valid drive-strength values: 2, 4, 6, 8, 10, 12, 14, 16 (mA).
@@ -236,11 +253,11 @@ Valid drive-strength values: 2, 4, 6, 8, 10, 12, 14, 16 (mA).
 ### Configure mux function
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py configure <gpio> \
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH configure <gpio> \
     --function <function_name> \
     --pull up|down|none \
     --drive-strength <mA> \
-    --save
+    --save"
 ```
 
 Pintool validates the requested function against the silicon hardware table
@@ -251,7 +268,7 @@ the available functions and exits with an error.
 
 ```bash
 # Live mode — restores from /boot/pintool-backups/
-sudo python3 /home/ubuntu/pintool.py rollback
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH rollback"
 
 # Offline mode — restores from pintool-backups/ next to the user DTB
 $PT_LOCAL --dtb /path/to/board.dtb rollback
@@ -260,7 +277,7 @@ $PT_LOCAL --dtb /path/to/board.dtb rollback
 ### Interactive menu (live mode only)
 
 ```bash
-sudo python3 /home/ubuntu/pintool.py
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH"
 ```
 
 
@@ -292,7 +309,7 @@ is eGPIO-capable and whether the DTB currently claims it for LPASS LPI.
 
 1. **View the GPIO** to understand current state:
    ```bash
-   ssh ubuntu@<host> "sudo python3 /home/ubuntu/pintool.py view gpio<N>"
+   ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH view gpio<N>"
    # or offline:
    $PT_LOCAL --dtb board.dtb view <N>
    ```
@@ -307,7 +324,7 @@ is eGPIO-capable and whether the DTB currently claims it for LPASS LPI.
 
 3. **Cross-reference with debugfs directly** if you need raw data:
    ```bash
-   ssh ubuntu@<host> "sudo grep 'pin <N> ' /sys/kernel/debug/pinctrl/*/pinmux-pins"
+   ssh $DEVICE_HOST "sudo grep 'pin <N> ' /sys/kernel/debug/pinctrl/*/pinmux-pins"
    ```
 
 
@@ -329,7 +346,7 @@ is eGPIO-capable and whether the DTB currently claims it for LPASS LPI.
    - Patches the DTB with a new pinctrl subnode
    - In live mode: configures GRUB to load the named DTB on next boot
 
-5. **Reboot** to activate (live mode): `ssh ubuntu@<host> "sudo reboot"`
+5. **Reboot** to activate (live mode): `ssh $DEVICE_HOST "sudo reboot"`
 
 6. **Verify** after reboot: `pintool view <gpio>` — Section 2 should show
    the new active function; Section 5 should show the new subnode.
@@ -342,17 +359,16 @@ deploying to a device.
 
 ```bash
 # 1. Extract the DTB from the device
-ssh ubuntu@<host> "sudo cp /sys/firmware/fdt /tmp/board.dtb"
-scp ubuntu@<host>:/tmp/board.dtb ./board.dtb
+ssh $DEVICE_HOST "sudo cp /sys/firmware/fdt /tmp/board.dtb"
+scp $DEVICE_HOST:/tmp/board.dtb ./board.dtb
 
 # 2. Inspect and edit on the host
-PT_LOCAL="python3 ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool.py"
 $PT_LOCAL --dtb board.dtb view 52
 $PT_LOCAL --dtb board.dtb configure 52 --function qup1_se5 --pull up --save
 
 # 3. Deploy to device
-scp board.dtb ubuntu@<host>:/boot/pintool-named-<board-slug>.dtb
-ssh ubuntu@<host> "sudo reboot"
+scp board.dtb $DEVICE_HOST:/boot/pintool-named-<board-slug>.dtb
+ssh $DEVICE_HOST "sudo reboot"
 ```
 
 
@@ -455,25 +471,38 @@ pintool that wrote a differently-named DTB (e.g. `qcs8275-evk-named.dtb`),
 copy it to the new discovered name shown in Section 5 of `pintool view`:
 
 ```bash
-sudo cp /boot/<old-name>.dtb /boot/pintool-named-<board-slug>.dtb
+ssh $DEVICE_HOST "sudo cp /boot/<old-name>.dtb /boot/pintool-named-<board-slug>.dtb"
 ```
 
 
-## Pushing Updates to the Device
+## Deploying Pintool to a Device
 
-After editing pintool.py locally at
-`~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool.py`:
+Copy `pintool.py` and the `hw_db/` JSON files from your local installation to
+the device. The `hw_db/` directory must be a sibling of `pintool.py` on the
+device for the bundled JSON lookup to work.
 
 ```bash
-# Push pintool itself
-scp ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/pintool.py \
-    ubuntu@<device-host>:/home/ubuntu/pintool.py
+# Deploy pintool
+scp $PINTOOL_DIR/pintool.py $DEVICE_HOST:$DEVICE_PINTOOL_PATH
 
-# Push hw_db JSON files (needed for Hardware capabilities and eGPIO detection)
-scp ~/rebase/qualcomm-ide/packages/shared-tools/pinctl/hw_db/*.json \
-    ubuntu@<device-host>:/home/ubuntu/hw_db/
+# Deploy hw_db JSON files (needed for Hardware capabilities and eGPIO detection)
+scp $PINTOOL_DIR/hw_db/*.json $DEVICE_HOST:$(dirname $DEVICE_PINTOOL_PATH)/hw_db/
 ```
 
-The `hw_db/` directory must be a sibling of `pintool.py` on the device for the
-bundled JSON lookup to work. If placing them elsewhere, use `--chip-db` to
-specify the path explicitly.
+If placing `hw_db/` elsewhere, use `--chip-db` to specify the path explicitly:
+
+```bash
+ssh $DEVICE_HOST "sudo python3 $DEVICE_PINTOOL_PATH --chip-db /path/to/hw_db/qcom,sa8775p-tlmm.json view 52"
+```
+
+
+## Contributing
+
+Improvements to this skill — new workflows, additional chip support, corrected
+command examples, or expanded error guidance — are welcome via pull request:
+
+**https://github.com/qualcomm/qcom-pin-config**
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting. Contributions
+must include the standard Qualcomm copyright header and SPDX identifier on any
+new or modified source files.
