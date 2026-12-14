@@ -1,0 +1,90 @@
+{
+  "manifestVersion": 1,
+  "skills": [
+    {
+      "name": "pintool-gpio",
+      "displayName": "Pintool GPIO / Pinctrl",
+      "owner": "qualcomm",
+      "description": "Query and configure GPIO / pinctrl settings on a Qualcomm IOT device via SSH, or edit a DTB file offline on the host. Covers live pin state, MUX ownership, pull/drive-strength/function configuration, eGPIO safety guards for LPASS-shared pads, and DTB rollback.",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "category": "hardware",
+      "tags": [
+        "gpio",
+        "pinctrl",
+        "dtb",
+        "hardware",
+        "embedded",
+        "pins",
+        "qualcomm",
+        "tlmm"
+      ],
+      "useCases": [
+        "View the current MUX function and owner of a GPIO pin",
+        "Set pull resistor or drive strength on a Qualcomm GPIO",
+        "Configure a GPIO mux function and make it persistent across reboots",
+        "Edit a DTB file offline to preconfigure GPIO settings before deploying to a device",
+        "Roll back a DTB change that broke a peripheral",
+        "Check which alternate functions a GPIO supports in silicon",
+        "Rename a GPIO line label in the device tree",
+        "Detect and avoid LPASS LPI conflicts on eGPIO-capable pads"
+      ],
+      "license": "BSD-3-Clause-Clear",
+      "homepage": "https://github.com/qualcomm/qcom-pin-config",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "list_devices"
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0.0",
+          "AssetHash": "7d6586122a443bb353687ca83f55fa584b0d96f0a30d71d2808547840675841e",
+          "docPath": "SKILL.md",
+          "files": [
+            "pintool.py",
+            "hw_db/**",
+            "scripts/**",
+            "SKILL.md"
+          ],
+          "compatibility": {
+            "hostOs": [
+              "linux",
+              "windows",
+              "macos"
+            ],
+            "devkits": [
+              "qcs8275-iq-8275-evk-pro",
+              "qcs9075-iq-9075-evk"
+            ],
+            "targetOs": [
+              {
+                "os": "ubuntu",
+                "variant": "ubuntu-server",
+                "minVersion": "24.04-x08"
+              },
+              {
+                "os": "ubuntu",
+                "variant": "ubuntu-desktop",
+                "minVersion": "24.04-x08"
+              },
+              {
+                "os": "qualcomm_linux",
+                "variant": "qualcomm-linux-proprietary",
+                "minVersion": "qli-2.0"
+              },
+              {
+                "os": "qualcomm_linux",
+                "variant": "qualcomm-linux-open-source",
+                "minVersion": "qli-2.0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
