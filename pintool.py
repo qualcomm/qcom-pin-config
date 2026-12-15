@@ -594,12 +594,27 @@ def _find_lpass_claimed_pins(dtb_path: str, tlmm_node: str,
         for subnode_name in lr.stdout.split():
             subnode_path = f"{lpi_node}/{subnode_name}"
             pr = _run(["fdtget", "-t", "s", dtb_path, subnode_path, "pins"])
-            if pr.returncode != 0:
-                continue
-            for token in pr.stdout.split():
-                m = re.match(r'^gpio(\d+)$', token)
-                if m:
-                    result[lpi_base + int(m.group(1))] = subnode_name
+            if pr.returncode == 0:
+                # Flat structure: state node directly carries 'pins' (SA8775P style)
+                for token in pr.stdout.split():
+                    m = re.match(r'^gpio(\d+)$', token)
+                    if m:
+                        result[lpi_base + int(m.group(1))] = subnode_name
+            else:
+                # Nested structure: 'pins' lives in grandchildren of the state node
+                # (QCS8300 / Monaco-Monza style used by Arduino Ventuno Q)
+                gr2 = _run(["fdtget", "-l", dtb_path, subnode_path])
+                if gr2.returncode != 0:
+                    continue
+                for grandchild in gr2.stdout.split():
+                    gpr = _run(["fdtget", "-t", "s", dtb_path,
+                                f"{subnode_path}/{grandchild}", "pins"])
+                    if gpr.returncode != 0:
+                        continue
+                    for token in gpr.stdout.split():
+                        m = re.match(r'^gpio(\d+)$', token)
+                        if m:
+                            result[lpi_base + int(m.group(1))] = subnode_name
     except Exception:
         pass
     return result

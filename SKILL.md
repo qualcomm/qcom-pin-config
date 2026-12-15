@@ -158,7 +158,7 @@ offline mode.
 |---|---|---|
 | `hw_db/qcom,sa8775p-tlmm.json` | SA8775P | IQ-9075 |
 | `hw_db/qcom,sa8255p-tlmm.json` | SA8255P | — |
-| `hw_db/qcom,qcs8300-tlmm.json` | QCS8300 | IQ-8275 |
+| `hw_db/qcom,qcs8300-tlmm.json` | QCS8300 / QCS8275 | IQ-8275, Arduino Ventuno Q |
 
 To use a chip not in the bundled database, pass `--chip-db`:
 ```bash
@@ -290,7 +290,7 @@ subnode owns them has no effect and can corrupt audio configuration on reboot.
 | Chip | eGPIO-capable range | Count |
 |---|---|---|
 | SA8775P (IQ-9075) | gpio126–148 | 23 |
-| QCS8300 (IQ-8275) | gpio110–132 | 23 |
+| QCS8300 / QCS8275 (IQ-8275, Arduino Ventuno Q) | gpio110–132 | 23 |
 
 Pintool enforces these rules automatically in both live and offline mode:
 
